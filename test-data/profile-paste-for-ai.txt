@@ -1,0 +1,16 @@
+Quyidagi matnni dasturdagi Profil sahifasida «AI bilan to‘ldirish» (yoki shunga o‘xshash) maydoniga joylashtirib sinab ko‘rishingiz mumkin. Bu FIKTIY shaxs.
+
+Ism: Demo Candidate Karimova
+Telefon: +998 91 555 12 34
+Manzil: Samarqand
+
+Men senior Python dasturchisiman, 6 yil tajriba bor. Django, FastAPI, Redis, Celery, PostgreSQL bilan ishlayman. AWS EC2 va S3 dan foydalanganman. Oxirgi ish joyim: «CloudTest Solutions» (2020–hozir), backend jamoasi boshlig‘i. Avvalroq «DataLine» da middle developer bo‘lganman (2017–2020).
+
+O‘qish: Samarqand davlat universiteti, matematika fakulteti, 2012–2016, bakalavr.
+
+Ko‘nikmalar: Python, Django, FastAPI, SQL, Docker, Linux, Git, REST, OpenAPI.
+
+LinkedIn: linkedin.com/in/democandidate-test
+GitHub: github.com/democandidate-test
+
+Qisqacha: murakkab yuklama ostida barqaror API yozish va jamoaga mentorlik qilish yoqadi.

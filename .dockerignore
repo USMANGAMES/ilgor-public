@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+**/node_modules
+dist
+dist-electron
+release
+coverage
+*.log
+.env
+.env.local
+playwright-report
+.vscode
+.cursor

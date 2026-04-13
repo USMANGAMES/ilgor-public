@@ -1,0 +1,30 @@
+{
+  "fullName": "Qisman Test",
+  "phone": "",
+  "headline": "",
+  "location": "Toshkent",
+  "summary": "",
+  "skills": [],
+  "experience": [
+    {
+      "company": "",
+      "role": "",
+      "start": "",
+      "end": "",
+      "summary": ""
+    }
+  ],
+  "education": [
+    {
+      "school": "",
+      "degree": "",
+      "field": "",
+      "start": "",
+      "end": ""
+    }
+  ],
+  "links": {
+    "linkedin": "",
+    "github": ""
+  }
+}

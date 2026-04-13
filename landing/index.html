@@ -1,0 +1,3094 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Hunter Global | AI bilan ishga topshirish platformasi</title>
+  <meta
+    name="description"
+    content="Job Hunter Global — top ish platformalari uchun AI yordamida rezyume tayyorlash, cover letter yozish va avtomatik topshirish platformasi."
+  />
+  <meta property="og:title" content="Job Hunter Global — Premium job automation platforma" />
+  <meta
+    property="og:description"
+    content="Desktop ilova, Telegram bot, Admin panel va backend bilan ish qidirishni avtomatlashtiring."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-start: #ffffff;
+      --bg-end: #f8fafc;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.82);
+      --surface-card: rgba(255, 255, 255, 0.75);
+      --border-soft: rgba(255, 255, 255, 0.55);
+      --border-main: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 32px rgba(0, 0, 0, 0.06);
+      --radius-card: 20px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1200px;
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page-texture {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.25;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+    }
+
+    .blur-orb {
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(80px);
+    }
+
+    .blur-orb-one {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      right: 8%;
+      background: rgba(29, 78, 216, 0.06);
+    }
+
+    .blur-orb-two {
+      width: 380px;
+      height: 380px;
+      top: 280px;
+      left: -120px;
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      max-width: 680px;
+      font-size: 17px;
+      color: #64748b;
+      margin-inline: auto;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--border-soft);
+      outline: 1px solid var(--border-main);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06), 0 16px 36px rgba(0, 0, 0, 0.1);
+      border-color: rgba(29, 78, 216, 0.15);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 14px 28px;
+      border: 1px solid transparent;
+      transition: all 200ms ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.32);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: #cbd5e1;
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      height: var(--nav-height);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.82);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: box-shadow 200ms ease, background 200ms ease, opacity 400ms ease;
+      opacity: 0;
+      animation: navAppear 400ms ease forwards;
+    }
+
+    .nav.scrolled {
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .nav-wrap {
+      width: min(var(--container), calc(100% - 48px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .wordmark-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      color: var(--text-secondary);
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      font-size: 15px;
+      border-radius: 10px;
+      padding: 10px 20px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid #dbe3ef;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #64748b;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      border-radius: 7px;
+      padding: 8px 8px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .lang-btn.active {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-bars {
+      width: 18px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .menu-bars span {
+      height: 2px;
+      width: 100%;
+      border-radius: 2px;
+      background: var(--text-primary);
+      display: block;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 120;
+      display: grid;
+      place-content: center;
+      gap: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 200ms ease, visibility 200ms ease;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu a {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    .mobile-menu-close {
+      position: absolute;
+      right: 24px;
+      top: 18px;
+      border: 1px solid #e2e8f0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text-primary);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .hero {
+      --mouse-x: 50%;
+      --mouse-y: 38%;
+      position: relative;
+      isolation: isolate;
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      padding: 120px 0 72px;
+      overflow: hidden;
+    }
+
+    .hero-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        ellipse 85% 65% at var(--mouse-x) var(--mouse-y),
+        rgba(29, 78, 216, 0.09) 0%,
+        transparent 58%
+      );
+      opacity: 0.9;
+    }
+
+    .hero .container.hero-grid {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(44px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      max-width: 680px;
+    }
+
+    .hero-title .accent {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    .hero-cta {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-trust {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-copy {
+      --copy-y: 0px;
+      transform: translate3d(0, var(--copy-y), 0);
+      will-change: transform;
+    }
+
+    .hero-rise {
+      opacity: 0;
+      animation: heroRiseIn 0.78s var(--ease-out) forwards;
+      animation-delay: calc(var(--hr, 0) * 0.11s);
+    }
+
+    @keyframes heroRiseIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mockup-wrap {
+      position: relative;
+      transform-style: preserve-3d;
+      animation: mockupIn 0.88s var(--ease-out) both;
+      animation-delay: 0.52s;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .mockup-scroll-layer {
+      --scroll-parallax: 0px;
+      transform: translate3d(0, var(--scroll-parallax), 0);
+      will-change: transform;
+    }
+
+    .mockup-wrap::before,
+    .mockup-wrap::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+    }
+
+    .mockup-wrap::before {
+      width: 260px;
+      height: 260px;
+      top: -40px;
+      right: -20px;
+      background: rgba(29, 78, 216, 0.06);
+    }
+
+    .mockup-wrap::after {
+      width: 220px;
+      height: 220px;
+      bottom: -50px;
+      left: -30px;
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    .app-mockup {
+      border-radius: 16px;
+      border: 1px solid var(--border-main);
+      background: #fff;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .mockup-top {
+      height: 42px;
+      border-bottom: 1px solid #eef2f7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      background: #f8fafc;
+    }
+
+    .mockup-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #dbe3ef;
+    }
+
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      min-height: 300px;
+    }
+
+    .mockup-sidebar {
+      border-right: 1px solid #eef2f7;
+      background: #fff;
+      padding: 16px 14px;
+      display: grid;
+      align-content: start;
+      gap: 10px;
+    }
+
+    .mockup-navline {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+    }
+
+    .mockup-main {
+      background: #fcfdff;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .mockup-card {
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .line {
+      height: 9px;
+      border-radius: 999px;
+      background: #dbe5ff;
+    }
+
+    .line.short {
+      width: 58%;
+      background: rgba(29, 78, 216, 0.35);
+    }
+
+    .social-strip {
+      padding: 32px 0;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      background: #fafbfc;
+      opacity: 0;
+      animation: fadeIn 800ms ease 400ms forwards;
+    }
+
+    .social-wrap {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .social-label {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .social-items {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .social-items span {
+      transition: color 150ms ease;
+    }
+
+    .social-items span:hover {
+      color: #64748b;
+    }
+
+    .experience-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .experience-card {
+      padding: 28px;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+      transform: perspective(900px) rotateX(0deg) rotateY(0deg);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .experience-card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(29, 78, 216, 0.11);
+      filter: blur(30px);
+      left: var(--mx, 65%);
+      top: var(--my, 20%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .experience-card.active::after {
+      opacity: 1;
+    }
+
+    .experience-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .experience-text {
+      font-size: 15px;
+      color: #64748b;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .experience-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #dbeafe;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 12px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .webgl-section {
+      padding-top: 24px;
+    }
+
+    .webgl-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .webgl-stage {
+      min-height: 420px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(29, 78, 216, 0.22), transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(59, 130, 246, 0.16), transparent 44%),
+        linear-gradient(145deg, #f8fbff, #edf4ff);
+      perspective: 1200px;
+    }
+
+    .scene-3d {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--scene-rx, -6deg)) rotateY(var(--scene-ry, 12deg));
+      transition: transform 220ms ease;
+    }
+
+    .scene-track {
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      border: 1px dashed rgba(29, 78, 216, 0.25);
+      transform-style: preserve-3d;
+      animation: sceneRotate 18s linear infinite;
+    }
+
+    .model-core {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #dbeafe 28%, #2563eb 70%, #1d4ed8 100%);
+      box-shadow:
+        inset -22px -28px 42px rgba(15, 23, 42, 0.22),
+        inset 22px 18px 38px rgba(255, 255, 255, 0.45),
+        0 20px 56px rgba(37, 99, 235, 0.35);
+      transform-style: preserve-3d;
+      animation: coreFloat 5.5s ease-in-out infinite;
+      position: relative;
+    }
+
+    .model-core::before,
+    .model-core::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      transform: translateZ(-14px);
+    }
+
+    .model-core::after {
+      inset: 18px;
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateZ(24px);
+    }
+
+    .orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 250px;
+      height: 250px;
+      margin-left: -125px;
+      margin-top: -125px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(191, 219, 254, 0.68);
+      transform-style: preserve-3d;
+      box-shadow: inset 0 0 30px rgba(147, 197, 253, 0.22);
+    }
+
+    .orbit.a {
+      transform: rotateX(68deg) rotateY(8deg);
+      animation: orbitA 7s linear infinite;
+    }
+
+    .orbit.b {
+      transform: rotateX(12deg) rotateY(75deg);
+      animation: orbitB 9.5s linear infinite reverse;
+    }
+
+    .orbit.c {
+      transform: rotateX(82deg) rotateZ(26deg);
+      animation: orbitC 11s linear infinite;
+    }
+
+    .scene-chip {
+      position: absolute;
+      min-width: 116px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(191, 219, 254, 0.74);
+      background: rgba(255, 255, 255, 0.78);
+      color: #1e3a8a;
+      font-size: 12px;
+      font-family: "JetBrains Mono", monospace;
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .scene-chip.one {
+      left: 17%;
+      top: 22%;
+      animation: chipDriftOne 7s ease-in-out infinite;
+    }
+
+    .scene-chip.two {
+      right: 15%;
+      top: 58%;
+      animation: chipDriftTwo 6.3s ease-in-out infinite;
+    }
+
+    .scene-chip.three {
+      left: 41%;
+      bottom: 15%;
+      animation: chipDriftThree 8.2s ease-in-out infinite;
+    }
+
+    .scene-shadow {
+      position: absolute;
+      width: 320px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.28), transparent 72%);
+      filter: blur(16px);
+      bottom: 64px;
+      animation: shadowPulse 5.5s ease-in-out infinite;
+    }
+
+    .webgl-copy {
+      padding: 36px;
+      display: grid;
+      align-content: center;
+      gap: 16px;
+    }
+
+    .webgl-copy .section-title {
+      margin-bottom: 0;
+    }
+
+    .webgl-points {
+      display: grid;
+      gap: 10px;
+      list-style: none;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .webgl-points li::before {
+      content: "• ";
+      color: #1d4ed8;
+    }
+
+    @keyframes sceneRotate {
+      from {
+        transform: rotateZ(0deg);
+      }
+      to {
+        transform: rotateZ(360deg);
+      }
+    }
+
+    @keyframes coreFloat {
+      0%,
+      100% {
+        transform: translateY(0) translateZ(0);
+      }
+      50% {
+        transform: translateY(-14px) translateZ(22px);
+      }
+    }
+
+    @keyframes orbitA {
+      from {
+        transform: rotateX(68deg) rotateY(8deg) rotateZ(0deg);
+      }
+      to {
+        transform: rotateX(68deg) rotateY(8deg) rotateZ(360deg);
+      }
+    }
+
+    @keyframes orbitB {
+      from {
+        transform: rotateX(12deg) rotateY(75deg) rotateZ(0deg);
+      }
+      to {
+        transform: rotateX(12deg) rotateY(75deg) rotateZ(360deg);
+      }
+    }
+
+    @keyframes orbitC {
+      from {
+        transform: rotateX(82deg) rotateZ(26deg) rotateY(0deg);
+      }
+      to {
+        transform: rotateX(82deg) rotateZ(26deg) rotateY(360deg);
+      }
+    }
+
+    @keyframes chipDriftOne {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes chipDriftTwo {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    @keyframes chipDriftThree {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes shadowPulse {
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.9;
+      }
+    }
+
+    .story-section {
+      background: #f8fafc;
+    }
+
+    .story-head {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .story-visual {
+      padding: 28px;
+      position: sticky;
+      top: 88px;
+    }
+
+    .story-label {
+      color: #1d4ed8;
+      font-size: 12px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .story-progress {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .story-fill {
+      width: 33.33%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      transition: width 300ms ease;
+      display: block;
+    }
+
+    .story-visual-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 24px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .story-visual-text {
+      color: #64748b;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .story-steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .story-step {
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.82);
+      opacity: 0.72;
+      transform: translateY(10px);
+      transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease;
+    }
+
+    .story-step.active {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: rgba(29, 78, 216, 0.25);
+      box-shadow: 0 6px 24px rgba(29, 78, 216, 0.08);
+    }
+
+    .story-step .mono {
+      color: #1d4ed8;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .story-step h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 20px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .story-step p {
+      color: #64748b;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .features-head {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      padding: 36px;
+      min-height: 235px;
+      display: grid;
+      align-content: start;
+      gap: 16px;
+    }
+
+    .feature-wide {
+      grid-column: span 2;
+      grid-template-columns: minmax(0, 1fr) 190px;
+      display: grid;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      border: 1px solid #dbeafe;
+    }
+
+    .feature-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .feature-text {
+      font-size: 15px;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    .mini-shot {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      background: #fff;
+      padding: 10px;
+      min-height: 140px;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 #f8fafc;
+    }
+
+    .mini-shot .line {
+      height: 8px;
+      background: #e5edff;
+    }
+
+    .mini-shot .line.short {
+      width: 52%;
+    }
+
+    @keyframes navAppear {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes mockupIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .steps-section {
+      background: #f8fafc;
+    }
+
+    .steps-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .step-item {
+      padding: 48px 40px;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .step-item:last-child {
+      border-right: 0;
+    }
+
+    .step-no {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .step-dash {
+      border-top: 1.5px dashed #cbd5e1;
+      width: 40px;
+      margin-bottom: 16px;
+    }
+
+    .step-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .step-text {
+      font-size: 15px;
+      color: #64748b;
+    }
+
+    .compare-head {
+      margin-bottom: 26px;
+    }
+
+    .compare-grid {
+      max-width: 880px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .compare-col {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+    }
+
+    .compare-col.featured {
+      box-shadow: 0 8px 40px rgba(29, 78, 216, 0.12);
+    }
+
+    .compare-headline {
+      padding: 20px 28px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f8fafc;
+    }
+
+    .compare-col.featured .compare-headline {
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .compare-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 28px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 15px;
+    }
+
+    .compare-row:last-child {
+      border-bottom: 0;
+    }
+
+    .compare-row.muted {
+      color: var(--text-muted);
+    }
+
+    .compare-row.good {
+      color: var(--text-primary);
+    }
+
+    .compare-icon {
+      font-size: 15px;
+      font-weight: 700;
+      width: 18px;
+      text-align: center;
+      flex: none;
+    }
+
+    .compare-row.muted .compare-icon {
+      color: #cbd5e1;
+    }
+
+    .compare-row.good .compare-icon {
+      color: var(--success);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .stat {
+      padding: 80px 48px;
+      border-right: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat-value {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(44px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .stat-value .unit {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 15px;
+      color: #64748b;
+    }
+
+    .faq-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .faq-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #f1f5f9;
+      padding: 0 4px;
+      border-radius: 8px;
+      transition: background 200ms ease;
+    }
+
+    .faq-item:hover {
+      background: #f8fafc;
+    }
+
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      border: 0;
+      background: transparent;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      color: var(--text-muted);
+      font-size: 24px;
+      line-height: 1;
+      transition: transform 200ms ease;
+      flex: none;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer-wrap {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 200ms ease, opacity 200ms ease;
+    }
+
+    .faq-item.open .faq-answer-wrap {
+      max-height: 240px;
+      opacity: 1;
+    }
+
+    .faq-answer {
+      padding: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #64748b;
+    }
+
+    .cta-wrap {
+      position: relative;
+      border-radius: 28px;
+      margin: 0;
+      padding: 80px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      color: #fff;
+      transform: scale(0.97);
+      opacity: 0;
+      transition: transform 600ms ease, opacity 600ms ease;
+    }
+
+    .cta-wrap.in-view {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .cta-watermark {
+      position: absolute;
+      right: 36px;
+      top: 18px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(100px, 18vw, 220px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .cta-title {
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .cta-text {
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 580px;
+      margin-bottom: 28px;
+      font-size: 17px;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--accent);
+    }
+
+    .btn-light:hover {
+      transform: scale(1.02);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .footer {
+      padding: 40px 0 36px;
+      border-top: 1px solid #e2e8f0;
+      background: #fafbfc;
+    }
+
+    .footer-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 620px;
+      line-height: 1.7;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-icons a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #cbd5e1;
+      border: 1px solid #e2e8f0;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .footer-icons a:hover {
+      color: #64748b;
+      border-color: #94a3b8;
+    }
+
+    @media (max-width: 1140px) {
+      .hero-grid {
+        gap: 48px;
+      }
+
+      .experience-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .webgl-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .webgl-stage {
+        min-height: 360px;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-visual {
+        position: static;
+      }
+
+      .feature-wide {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-shot {
+        min-height: 120px;
+      }
+    }
+
+    @media (max-width: 990px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .lang-switch {
+        margin-left: auto;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 96px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .social-wrap {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-wide {
+        grid-column: span 2;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .step-item:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .step-item:nth-child(-n + 2) {
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .compare-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat,
+      .step-item {
+        border-right: 0;
+      }
+
+      .stat {
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+    }
+
+    @media (max-width: 560px) {
+      .container,
+      .nav-wrap {
+        width: min(var(--container), calc(100% - 24px));
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .hero {
+        padding: 92px 0 58px;
+      }
+
+      .hero-title {
+        font-size: 40px;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+      }
+
+      .mockup-body {
+        grid-template-columns: 1fr;
+      }
+
+      .mockup-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid #eef2f7;
+      }
+
+      .features-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .webgl-copy {
+        padding: 24px;
+      }
+
+      .webgl-stage {
+        min-height: 290px;
+      }
+
+      .feature-wide {
+        grid-column: auto;
+      }
+
+      .step-item {
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .step-item:last-child {
+        border-bottom: 0;
+      }
+
+      .compare-row,
+      .compare-headline {
+        padding-inline: 18px;
+      }
+
+      .cta-wrap {
+        padding: 44px 24px;
+      }
+
+      .lang-btn {
+        padding: 7px 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .hero-rise {
+        opacity: 1;
+        transform: none;
+      }
+
+      .hero-ambient {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .mockup-scroll-layer {
+        transform: none !important;
+      }
+
+      .hero-copy {
+        transform: none !important;
+      }
+
+      .experience-card,
+      .story-step {
+        transform: none !important;
+      }
+
+      .story-fill {
+        transition: none !important;
+      }
+
+      .cta-wrap {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-texture" aria-hidden="true"></div>
+  <div class="blur-orb blur-orb-one" aria-hidden="true"></div>
+  <div class="blur-orb blur-orb-two" aria-hidden="true"></div>
+
+  <header class="nav" id="top-nav">
+    <div class="nav-wrap">
+      <a href="#hero" class="wordmark" id="nav-home" aria-label="Job Hunter Global bosh sahifa">
+        <span>Job Hunter Global</span>
+        <span class="wordmark-dot" aria-hidden="true"></span>
+      </a>
+      <ul class="nav-links" id="nav-links" aria-label="Asosiy menyu">
+        <li><a href="#mahsulot" id="nav-product">Mahsulot</a></li>
+        <li><a href="#qanday-ishlaydi" id="nav-how">Qanday ishlaydi</a></li>
+        <li><a href="#faq" id="nav-faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="#cta" id="nav-start" data-intent-key="intentExplore">Boshlash -></a>
+      <div class="lang-switch" id="lang-switch" aria-label="Til tanlash">
+          <button class="lang-btn active" data-lang="uz" type="button">UZ</button>
+          <button class="lang-btn" data-lang="ru" type="button">RU</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+        <button class="menu-btn" id="menu-open" type="button" aria-label="Menyu ochish">
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobil menyu">
+    <button class="mobile-menu-close" id="menu-close" type="button" aria-label="Menyuni yopish">
+      x
+    </button>
+    <a href="#mahsulot" data-close-menu id="m-nav-product">Mahsulot</a>
+    <a href="#qanday-ishlaydi" data-close-menu id="m-nav-how">Qanday ishlaydi</a>
+    <a href="#faq" data-close-menu id="m-nav-faq">FAQ</a>
+    <a href="#cta" data-close-menu id="m-nav-start">Boshlash</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge hero-rise" style="--hr: 0">
+            <span aria-hidden="true">●</span>
+            <span id="hero-badge">Yangi - v2.0 Desktop + Telegram + API</span>
+          </div>
+          <h1 class="hero-title hero-rise" id="hero-title" style="--hr: 1">
+            Ishga topshirishni <span class="accent">AI ga</span><br />
+            ishoning
+          </h1>
+          <p class="hero-desc hero-rise" id="hero-desc" style="--hr: 2">
+            Job Hunter Global top ish platformalarida rezyumeni yangilaydi, cover letter yozadi va topshiradi -
+            siz faqat takliflarni kutasiz.
+          </p>
+          <div class="hero-cta hero-rise" style="--hr: 3">
+            <a class="btn btn-primary" id="hero-download" href="https://t.me/+I7wEDbMPUtEyYzli" target="_blank" rel="noreferrer" data-intent-key="intentDownload">Telegram orqali yuklab olish</a>
+            <a class="btn btn-outline" id="hero-secondary" href="#mahsulot" data-intent-key="intentExplore">Qanday ishlashini ko'rish</a>
+          </div>
+          <p class="hero-trust hero-rise" id="hero-trust" style="--hr: 4">macOS tez kunda · Bepul sinov · O'rnatish 2 daqiqa</p>
+        </div>
+
+        <div class="mockup-wrap" id="hero-mockup-wrap">
+          <div class="mockup-scroll-layer" id="hero-mockup-parallax">
+          <div class="app-mockup" role="img" aria-label="Job Hunter Global ilovasi ko'rinishi">
+            <div class="mockup-top">
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-sidebar">
+                <div class="mockup-navline" style="width: 82%"></div>
+                <div class="mockup-navline" style="width: 68%"></div>
+                <div class="mockup-navline" style="width: 92%"></div>
+                <div class="mockup-navline" style="width: 58%"></div>
+              </div>
+              <div class="mockup-main">
+                <div class="mockup-card">
+                  <div class="line"></div>
+                  <div class="line short"></div>
+                </div>
+                <div class="mockup-card">
+                  <div class="line"></div>
+                  <div class="line"></div>
+                  <div class="line short"></div>
+                </div>
+                <div class="mockup-card">
+                  <div class="line" style="width: 74%"></div>
+                  <div class="line short"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="social-strip" id="social-strip" aria-label="Texnologiyalar">
+      <div class="container social-wrap">
+        <p class="social-label" id="social-label">Texnologiyalar:</p>
+        <div class="social-items">
+          <span>Electron</span>
+          <span>Express.js</span>
+          <span id="social-api">Multi-Platform API</span>
+          <span>Telegram Bot API</span>
+          <span>OpenAI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="experience-head reveal" data-reveal>
+          <h2 class="section-title" id="experience-title">Job Hunter Global sizga nima beradi</h2>
+          <p class="section-subtitle" id="experience-subtitle">
+            Bitta tizimda vakansiya topish, hujjatlarni tayyorlash va avtomatik topshirishni
+            boshqarasiz.
+          </p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="glass-card experience-card reveal" data-reveal data-stagger="0" data-intent-key="intentAgent">
+            <h3 class="experience-title" id="exp-card-1-title">Ko'p platforma qamrovi</h3>
+            <p class="experience-text" id="exp-card-1-text">
+              Top ish platformalaridagi e'lonlarni bitta dashboardda ko'rasiz va jarayonni bir
+              joydan boshqarasiz.
+            </p>
+            <span class="experience-badge" id="exp-card-1-badge">Multi Platform</span>
+          </article>
+
+          <article class="glass-card experience-card reveal" data-reveal data-stagger="1" data-intent-key="intent3d">
+            <h3 class="experience-title" id="exp-card-2-title">AI Rezyume va Cover Letter</h3>
+            <p class="experience-text" id="exp-card-2-text">
+              AI har vakansiya talabi va tiliga moslab rezyume bloklarini yaxshilaydi hamda cover
+              letter yozadi.
+            </p>
+            <span class="experience-badge" id="exp-card-2-badge">Smart Documents</span>
+          </article>
+
+          <article class="glass-card experience-card reveal" data-reveal data-stagger="2" data-intent-key="intentStory">
+            <h3 class="experience-title" id="exp-card-3-title">Avto-topshirish va Monitoring</h3>
+            <p class="experience-text" id="exp-card-3-text">
+              Mos e'lonlarga avtomatik topshiradi, javoblar esa dashboard va Telegram orqali real
+              vaqtda kuzatiladi.
+            </p>
+            <span class="experience-badge" id="exp-card-3-badge">Auto Apply</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section webgl-section" id="immersive-3d">
+      <div class="container webgl-shell">
+        <div class="webgl-stage glass-card reveal" data-reveal id="immersive-scene">
+          <div class="scene-3d" id="scene-3d" aria-label="Immersive 3D sahna">
+            <span class="scene-shadow" aria-hidden="true"></span>
+            <span class="scene-track" aria-hidden="true"></span>
+            <span class="orbit a" aria-hidden="true"></span>
+            <span class="orbit b" aria-hidden="true"></span>
+            <span class="orbit c" aria-hidden="true"></span>
+            <span class="model-core" aria-hidden="true"></span>
+            <span class="scene-chip one" id="scene-chip-1">AI AGENT</span>
+            <span class="scene-chip two" id="scene-chip-2">AUTO APPLY</span>
+            <span class="scene-chip three" id="scene-chip-3">SMART MATCH</span>
+          </div>
+        </div>
+        <div class="webgl-copy glass-card reveal" data-reveal data-stagger="1">
+          <h2 class="section-title" id="webgl-title">Job Hunter Global imkoniyatlari bir sahnada</h2>
+          <p class="section-subtitle" id="webgl-text" style="margin: 0">
+            Bir ilova orqali ko'p ish platformalarida AI yordamida rezyume, cover letter va
+            avtomatik topshirish oqimini ishga tushiring.
+          </p>
+          <ul class="webgl-points">
+            <li id="webgl-p1">Ko'p platforma uchun bitta profil va aqlli moslik filtrlari.</li>
+            <li id="webgl-p2">AI rezyumeni yaxshilaydi va e'lon tilida cover letter yaratadi.</li>
+            <li id="webgl-p3">Windows installer tayyor: 2 daqiqada o'rnatib ishga tushirasiz.</li>
+          </ul>
+          <a class="btn btn-outline" id="webgl-cta" href="https://t.me/+I7wEDbMPUtEyYzli" target="_blank" rel="noreferrer" data-intent-key="intentDownload">Telegram orqali yuklab olish</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="story">
+      <div class="container">
+        <div class="story-head reveal" data-reveal>
+          <h2 class="section-title" id="story-title">Natijaga olib boradigan jonli jarayon</h2>
+          <p class="section-subtitle" id="story-subtitle">
+            Har qadamda foyda aniq ko'rinadi: profilni tayyorlaysiz, topshirishni yoqasiz va
+            darhol Telegram orqali dasturni yuklab olib ishni boshlaysiz.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <aside class="story-visual glass-card reveal" data-reveal>
+            <p class="story-label mono" id="story-label">Story Progress</p>
+            <div class="story-progress" aria-hidden="true">
+              <span class="story-fill" id="story-fill"></span>
+            </div>
+            <h3 class="story-visual-title" id="story-visual-title">Talabni tushunish</h3>
+            <p class="story-visual-text" id="story-visual-text">
+              AI foydalanuvchi profilingiz va maqsadli rol asosida eng mos vakansiyalarni ajratadi.
+            </p>
+          </aside>
+
+          <div class="story-steps">
+            <article class="story-step reveal active" data-reveal data-story-index="0" data-intent-key="intentStory">
+              <p class="mono">01</p>
+              <h3 id="story-step-1-title">Talabni tushunish</h3>
+              <p id="story-step-1-text">AI profil, tajriba va istalgan rolga qarab strategiyani tuzadi.</p>
+            </article>
+            <article class="story-step reveal" data-reveal data-story-index="1" data-intent-key="intentStory">
+              <p class="mono">02</p>
+              <h3 id="story-step-2-title">Moslashtirish</h3>
+              <p id="story-step-2-text">Rezyume va cover letter har platforma va vakansiya tiliga moslanadi.</p>
+            </article>
+            <article class="story-step reveal" data-reveal data-story-index="2" data-intent-key="intentStory">
+              <p class="mono">03</p>
+              <h3 id="story-step-3-title">Natijani kuzatish</h3>
+              <p id="story-step-3-text">Dashboard va bildirishnomalar orqali javoblar real vaqtda monitoring qilinadi.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mahsulot">
+      <div class="container">
+        <div class="features-head reveal" data-reveal>
+          <h2 class="section-title" id="features-title">Bitta ekotizim, to'liq nazorat</h2>
+          <p class="section-subtitle" id="features-subtitle">
+            Desktop ilova, Telegram bot va backend birga ishlaydi - AI yordamida ish qidirish
+            jarayoni tizimli va nazorat qilinadigan bo'ladi.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-card feature-card feature-wide reveal" data-reveal data-stagger="0" data-intent-key="intentAgent">
+            <div>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"></rect>
+                  <path d="M8 20h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title" id="feature-1-title">Desktop Ilova</h3>
+              <p class="feature-text" id="feature-1-text">
+                Electron asosidagi ilova turli ish platformalari sessionlarini boshqaradi, AI agent monitorini
+                ko'rsatadi va to'liq avtomatik oqimni ishga tushiradi.
+              </p>
+            </div>
+            <div class="mini-shot" aria-hidden="true">
+              <div class="line" style="width: 70%"></div>
+              <div class="line"></div>
+              <div class="line short"></div>
+              <div class="line" style="width: 78%"></div>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card reveal" data-reveal data-stagger="1" data-intent-key="intentExplore">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 11.5c0-3.866 3.134-7 7-7h2c3.866 0 7 3.134 7 7v1c0 3.866-3.134 7-7 7h-2l-4.5 2 .9-3.4A6.987 6.987 0 0 1 4 12.5v-1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title" id="feature-2-title">Telegram Bot</h3>
+            <p class="feature-text" id="feature-2-text">
+              Credential tarqatish, onboarding va real-time bildirishnomalarni bot orqali boshqarasiz.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card reveal" data-reveal data-stagger="2" data-intent-key="intentAutoApply">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 19h14M7 15l3-3 2 2 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title" id="feature-3-title">AI Cover Letter</h3>
+            <p class="feature-text" id="feature-3-text">
+              Vakansiya tili uz, ru yoki en bo'lsa ham AI mos uslubda taklif xatini avtomatik yozadi.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card reveal" data-reveal data-stagger="3" data-intent-key="intentResume">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"></circle>
+                <path d="m9.3 12.2 1.8 1.8 3.8-3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title" id="feature-4-title">Resume Audit</h3>
+            <p class="feature-text" id="feature-4-text">
+              Rezyume AI scoringdan o'tadi va 90%+ natijagacha yaxshilanmasdan topshirish boshlanmaydi.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card feature-wide reveal" data-reveal data-stagger="4" data-intent-key="intentExplore">
+            <div>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 5h16v14H4zM9 9h6M9 13h6M7 9h.01M7 13h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title" id="feature-5-title">Admin Panel</h3>
+              <p class="feature-text" id="feature-5-text">
+                Real-time statistika, foydalanuvchilar va topshirishlar oqimi bitta panelda ko'rinadi.
+              </p>
+            </div>
+            <div class="mini-shot" aria-hidden="true">
+              <div class="line" style="width: 66%"></div>
+              <div class="line"></div>
+              <div class="line" style="width: 90%"></div>
+              <div class="line short"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="qanday-ishlaydi">
+      <div class="container">
+        <div class="steps-head reveal" data-reveal>
+          <h2 class="section-title" id="steps-title">4 ta qadam, to'liq avtomatik</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-item reveal" data-reveal data-stagger="0">
+            <p class="step-no mono">01</p>
+            <div class="step-dash" aria-hidden="true"></div>
+            <h3 class="step-title" id="step-1-title">Ro'yxatdan o'tish</h3>
+            <p class="step-text" id="step-1-text">Bot orqali akkount ochiladi va credential sozlanadi.</p>
+          </article>
+          <article class="step-item reveal" data-reveal data-stagger="1">
+            <p class="step-no mono">02</p>
+            <div class="step-dash" aria-hidden="true"></div>
+            <h3 class="step-title" id="step-2-title">Rezyume tayyorlash</h3>
+            <p class="step-text" id="step-2-text">AI profil asosida avto to'ldiradi va sifat auditi o'tkazadi.</p>
+          </article>
+          <article class="step-item reveal" data-reveal data-stagger="2">
+            <p class="step-no mono">03</p>
+            <div class="step-dash" aria-hidden="true"></div>
+            <h3 class="step-title" id="step-3-title">Vakansiya tanlash</h3>
+            <p class="step-text" id="step-3-text">Filtr, moslik foizi va AI tahlil bo'yicha e'lonlar saralanadi.</p>
+          </article>
+          <article class="step-item reveal" data-reveal data-stagger="3">
+            <p class="step-no mono">04</p>
+            <div class="step-dash" aria-hidden="true"></div>
+            <h3 class="step-title" id="step-4-title">Avto topshirish</h3>
+            <p class="step-text" id="step-4-text">Cover letter + apply + bildirishnoma oqimi to'liq ishlaydi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="compare-head reveal" data-reveal>
+          <h2 class="section-title" id="compare-title">Nima farq qiladi?</h2>
+          <p class="section-subtitle" id="compare-subtitle" style="margin-left: 0">
+            Oddiy vositalar va Job Hunter Global o'rtasidagi farqni aniq ko'ring.
+          </p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col reveal" data-reveal data-stagger="0">
+            <h3 class="compare-headline" id="compare-left-title">Oddiy vositalar</h3>
+            <div class="compare-row muted"><span class="compare-icon">x</span><span class="compare-text" data-compare="1">Rezyume avto yangilanish</span></div>
+            <div class="compare-row muted"><span class="compare-icon">x</span><span class="compare-text" data-compare="2">Tilga mos cover letter</span></div>
+            <div class="compare-row muted"><span class="compare-icon">x</span><span class="compare-text" data-compare="3">Session nazorat</span></div>
+            <div class="compare-row muted"><span class="compare-icon">x</span><span class="compare-text" data-compare="4">Admin panel</span></div>
+            <div class="compare-row muted"><span class="compare-icon">x</span><span class="compare-text" data-compare="5">Telegram onboarding</span></div>
+            <div class="compare-row muted"><span class="compare-icon">x</span><span class="compare-text" data-compare="6">Multi-platform</span></div>
+            <div class="compare-row muted"><span class="compare-icon">x</span><span class="compare-text" data-compare="7">AI scoring</span></div>
+          </div>
+          <div class="compare-col featured reveal" data-reveal data-stagger="1">
+            <h3 class="compare-headline" id="compare-right-title">Job Hunter Global</h3>
+            <div class="compare-row good"><span class="compare-icon">v</span><span class="compare-text" data-compare="1">Rezyume avto yangilanish</span></div>
+            <div class="compare-row good"><span class="compare-icon">v</span><span class="compare-text" data-compare="2">Tilga mos cover letter</span></div>
+            <div class="compare-row good"><span class="compare-icon">v</span><span class="compare-text" data-compare="3">Session nazorat</span></div>
+            <div class="compare-row good"><span class="compare-icon">v</span><span class="compare-text" data-compare="4">Admin panel</span></div>
+            <div class="compare-row good"><span class="compare-icon">v</span><span class="compare-text" data-compare="5">Telegram onboarding</span></div>
+            <div class="compare-row good"><span class="compare-icon">v</span><span class="compare-text" data-compare="6">Multi-platform</span></div>
+            <div class="compare-row good"><span class="compare-icon">v</span><span class="compare-text" data-compare="7">AI scoring</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <article class="stat reveal" data-reveal data-stagger="0">
+            <p class="stat-value"><span data-countup="3">0</span><span class="unit">x</span></p>
+            <p class="stat-label" id="stat-1-label">Tezroq ish topish o'rtacha</p>
+          </article>
+          <article class="stat reveal" data-reveal data-stagger="1">
+            <p class="stat-value"><span data-countup="92">0</span></p>
+            <p class="stat-label" id="stat-2-label">Resume sifati bali o'rtacha (100 dan)</p>
+          </article>
+          <article class="stat reveal" data-reveal data-stagger="2">
+            <p class="stat-value"><span data-countup="100">0</span><span class="unit">%</span></p>
+            <p class="stat-label" id="stat-3-label">AI avtomatizatsiya oqimi</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="faq-head reveal" data-reveal>
+          <h2 class="section-title" id="faq-title">Ko'p so'raladigan savollar</h2>
+        </div>
+        <div class="faq-wrap">
+          <article class="faq-item reveal" data-reveal data-stagger="0">
+            <button class="faq-btn" type="button">
+              <span id="faq-q1">Job Hunter Global to'lovlimi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer" id="faq-a1">Bepul sinov rejimi mavjud. Kengaytirilgan paketlar alohida narxlanadi.</p>
+            </div>
+          </article>
+          <article class="faq-item reveal" data-reveal data-stagger="1">
+            <button class="faq-btn" type="button">
+              <span id="faq-q2">Ish platforma akkauntlarim xavfsizmi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer" id="faq-a2">Credentiallar shifrlangan holda saqlanadi va faqat sizning ruxsatingiz bilan ishlatiladi.</p>
+            </div>
+          </article>
+          <article class="faq-item reveal" data-reveal data-stagger="2">
+            <button class="faq-btn" type="button">
+              <span id="faq-q3">Qaysi operatsion tizimda ishlaydi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer" id="faq-a3">Hozircha Windows versiya tayyor. macOS versiyasi tez orada chiqadi.</p>
+            </div>
+          </article>
+          <article class="faq-item reveal" data-reveal data-stagger="3">
+            <button class="faq-btn" type="button">
+              <span id="faq-q4">Telegram bot nima qiladi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer" id="faq-a4">Bot orqali ro'yxatdan o'tish, login ma'lumotlari va bildirishnomalarni boshqarasiz.</p>
+            </div>
+          </article>
+          <article class="faq-item reveal" data-reveal data-stagger="4">
+            <button class="faq-btn" type="button">
+              <span id="faq-q5">AI cover letter qanday yoziladi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer" id="faq-a5">AI vakansiya tilini aniqlab, kompaniya talabiga mos personalizatsiya qilingan matn yaratadi.</p>
+            </div>
+          </article>
+          <article class="faq-item reveal" data-reveal data-stagger="5">
+            <button class="faq-btn" type="button">
+              <span id="faq-q6">Admin panel kimga kerak?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer" id="faq-a6">Jamoa, agentlik yoki administratorlar uchun real-time monitoring va nazorat paneli.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cta">
+      <div class="container">
+        <div class="cta-wrap reveal" data-reveal>
+          <div class="cta-watermark" aria-hidden="true">JH</div>
+          <h2 class="section-title cta-title" id="cta-title">Bugun boshlang</h2>
+          <p class="cta-text" id="cta-text">
+            Job Hunter Global bilan ishga topshirish oqimini AI ga topshiring va vaqtni eng muhim
+            qarorlarga sarflang.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-light" id="cta-download" href="https://t.me/+I7wEDbMPUtEyYzli" target="_blank" rel="noreferrer" data-intent-key="intentDownload">Telegram orqali yuklab olish</a>
+            <a class="btn btn-glass" id="cta-secondary" href="#faq" data-intent-key="intentExplore">Ko'proq ma'lumot</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="wordmark">
+          <span>Job Hunter Global</span>
+          <span class="wordmark-dot" aria-hidden="true"></span>
+        </div>
+        <p class="footer-desc" id="footer-desc">
+          Job Hunter Global - ko'p ish platformalari uchun AI avtomatlashtirish yechimi.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <p id="footer-copy">© 2025 Job Hunter Global. Barcha huquqlar himoyalangan.</p>
+        <div class="footer-icons">
+          <a href="https://t.me/mafiacardlsbot" target="_blank" rel="noreferrer" aria-label="Telegram">
+            Tg
+          </a>
+          <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub">
+            Gh
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("top-nav");
+    const menu = document.getElementById("mobile-menu");
+    const openBtn = document.getElementById("menu-open");
+    const closeBtn = document.getElementById("menu-close");
+    const closeMenuLinks = document.querySelectorAll("[data-close-menu]");
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const countupTargets = document.querySelectorAll("[data-countup]");
+    const statsSection = document.getElementById("stats");
+    const langButtons = document.querySelectorAll(".lang-btn");
+    const compareRows = document.querySelectorAll(".compare-text");
+    const langKey = "job_hunter_landing_lang";
+    const heroSection = document.getElementById("hero");
+    const heroMockupWrap = document.getElementById("hero-mockup-wrap");
+    const heroMockupParallax = document.getElementById("hero-mockup-parallax");
+    const heroCopyEl = document.querySelector(".hero-copy");
+    const experienceCards = document.querySelectorAll(".experience-card");
+    const storySteps = document.querySelectorAll(".story-step");
+    const storyFill = document.getElementById("story-fill");
+    const storyVisualTitle = document.getElementById("story-visual-title");
+    const storyVisualText = document.getElementById("story-visual-text");
+    const scene3d = document.getElementById("scene-3d");
+    const immersiveScene = document.getElementById("immersive-scene");
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    let activeLang = "uz";
+
+    const translations = {
+      uz: {
+        metaTitle: "Job Hunter Global | AI bilan ishga topshirish platformasi",
+        metaDescription: "Job Hunter Global - top ish platformalari uchun AI yordamida rezyume tayyorlash, cover letter yozish va avtomatik topshirish platformasi.",
+        ogTitle: "Job Hunter Global - Premium job automation platforma",
+        navProduct: "Mahsulot",
+        navHow: "Qanday ishlaydi",
+        navFaq: "FAQ",
+        navStart: "Boshlash ->",
+        navHomeAria: "Job Hunter Global bosh sahifa",
+        navMenuAria: "Asosiy menyu",
+        langSwitchAria: "Til tanlash",
+        menuOpenAria: "Menyu ochish",
+        menuCloseAria: "Menyuni yopish",
+        mobileMenuAria: "Mobil menyu",
+        heroBadge: "Yangi - v2.0 Desktop + Telegram + API",
+        heroTitleHTML: "Ishga topshirishni <span class=\"accent\">AI ga</span><br /> ishoning",
+        heroDesc: "Job Hunter Global top ish platformalarida rezyumeni yangilaydi, cover letter yozadi va topshiradi - siz faqat takliflarni kutasiz.",
+        heroDownload: "Telegram orqali yuklab olish",
+        heroSecondary: "Qanday ishlashini ko'rish",
+        heroTrust: "macOS tez kunda · Bepul sinov · O'rnatish 2 daqiqa",
+        socialLabel: "Texnologiyalar:",
+        socialAria: "Texnologiyalar qatori",
+        socialApi: "Multi-Platform API",
+        experienceTitle: "Job Hunter Global sizga nima beradi",
+        experienceSubtitle: "Bitta tizimda vakansiya topish, hujjatlarni tayyorlash va avtomatik topshirishni boshqarasiz.",
+        expCard1Title: "Ko'p platforma qamrovi",
+        expCard1Text: "Top ish platformalaridagi e'lonlarni bitta dashboardda ko'rasiz va jarayonni bir joydan boshqarasiz.",
+        expCard1Badge: "Multi Platform",
+        expCard2Title: "AI Rezyume va Cover Letter",
+        expCard2Text: "AI har vakansiya talabi va tiliga moslab rezyume bloklarini yaxshilaydi hamda cover letter yozadi.",
+        expCard2Badge: "Smart Documents",
+        expCard3Title: "Avto-topshirish va Monitoring",
+        expCard3Text: "Mos e'lonlarga avtomatik topshiradi, javoblar esa dashboard va Telegram orqali real vaqtda kuzatiladi.",
+        expCard3Badge: "Auto Apply",
+        webglTitle: "Job Hunter Global imkoniyatlari bir sahnada",
+        webglText: "Bir ilova orqali ko'p ish platformalarida AI yordamida rezyume, cover letter va avtomatik topshirish oqimini ishga tushiring.",
+        webglP1: "Ko'p platforma uchun bitta profil va aqlli moslik filtrlari.",
+        webglP2: "AI rezyumeni yaxshilaydi va e'lon tilida cover letter yaratadi.",
+        webglP3: "Windows installer tayyor: 2 daqiqada o'rnatib ishga tushirasiz.",
+        webglCta: "Telegram orqali yuklab olish",
+        webglAria: "Immersive 3D sahna",
+        sceneChip1: "AI AGENT",
+        sceneChip2: "AUTO APPLY",
+        sceneChip3: "SMART MATCH",
+        storyTitle: "Natijaga olib boradigan jonli jarayon",
+        storySubtitle: "Har qadamda foyda aniq ko'rinadi: profilni tayyorlaysiz, topshirishni yoqasiz va darhol Telegram orqali dasturni yuklab olib ishni boshlaysiz.",
+        storyLabel: "Story Progress",
+        storyStep1Title: "Talabni tushunish",
+        storyStep1Text: "AI profil, tajriba va istalgan rolga qarab strategiyani tuzadi.",
+        storyStep2Title: "Moslashtirish",
+        storyStep2Text: "Rezyume va cover letter har platforma va vakansiya tiliga moslanadi.",
+        storyStep3Title: "Natijani kuzatish",
+        storyStep3Text: "Dashboard va bildirishnomalar orqali javoblar real vaqtda monitoring qilinadi.",
+        intentLabel: "AI Intent",
+        intentDefault: "Kursorni interaktiv elementlar ustiga olib boring.",
+        intentDownload: "Foydalanuvchi hozir ilovani yuklab olishga tayyor.",
+        intentExplore: "Foydalanuvchi oqimni chuqurroq o'rganmoqda.",
+        intentAgent: "Foydalanuvchi agentli boshqaruv funksiyalarini ko'rmoqda.",
+        intent3d: "Foydalanuvchi 3D tajriba bilan qiziqmoqda.",
+        intentStory: "Foydalanuvchi hikoya bosqichlari bo'yicha harakatlanmoqda.",
+        intentResume: "Foydalanuvchi rezyume sifatini oshirishga e'tibor qilyapti.",
+        intentAutoApply: "Foydalanuvchi avtomatik topshirish natijasini kutmoqda.",
+        featuresTitle: "Bitta ekotizim, to'liq nazorat",
+        featuresSubtitle: "Desktop ilova, Telegram bot va backend birga ishlaydi - AI yordamida ishga topshirish jarayoni tizimli va nazorat qilinadigan bo'ladi.",
+        feature1Title: "Desktop Ilova",
+        feature1Text: "Electron asosidagi ilova turli ish platformalari sessionlarini boshqaradi, AI agent monitorini ko'rsatadi va to'liq avtomatik oqimni ishga tushiradi.",
+        feature2Title: "Telegram Bot",
+        feature2Text: "Credential tarqatish, onboarding va real-time bildirishnomalarni bot orqali boshqarasiz.",
+        feature3Title: "AI Cover Letter",
+        feature3Text: "Vakansiya tili uz, ru yoki en bo'lsa ham AI mos uslubda taklif xatini avtomatik yozadi.",
+        feature4Title: "Resume Audit",
+        feature4Text: "Rezyume AI scoringdan o'tadi va 90%+ natijagacha yaxshilanmasdan topshirish boshlanmaydi.",
+        feature5Title: "Admin Panel",
+        feature5Text: "Real-time statistika, foydalanuvchilar va topshirishlar oqimi bitta panelda ko'rinadi.",
+        stepsTitle: "4 ta qadam, to'liq avtomatik",
+        step1Title: "Ro'yxatdan o'tish",
+        step1Text: "Bot orqali akkount ochiladi va credential sozlanadi.",
+        step2Title: "Rezyume tayyorlash",
+        step2Text: "AI profil asosida avto to'ldiradi va sifat auditi o'tkazadi.",
+        step3Title: "Vakansiya tanlash",
+        step3Text: "Filtr, moslik foizi va AI tahlil bo'yicha e'lonlar saralanadi.",
+        step4Title: "Avto topshirish",
+        step4Text: "Cover letter + apply + bildirishnoma oqimi to'liq ishlaydi.",
+        compareTitle: "Nima farq qiladi?",
+        compareSubtitle: "Oddiy vositalar va Job Hunter Global o'rtasidagi farqni aniq ko'ring.",
+        compareLeftTitle: "Oddiy vositalar",
+        compareRightTitle: "Job Hunter Global",
+        compareRow1: "Rezyume avto yangilanish",
+        compareRow2: "Tilga mos cover letter",
+        compareRow3: "Session nazorat",
+        compareRow4: "Admin panel",
+        compareRow5: "Telegram onboarding",
+        compareRow6: "Multi-platform",
+        compareRow7: "AI scoring",
+        stat1: "Tezroq ish topish o'rtacha",
+        stat2: "Resume sifati bali o'rtacha (100 dan)",
+        stat3: "AI avtomatizatsiya oqimi",
+        faqTitle: "Ko'p so'raladigan savollar",
+        faqQ1: "Job Hunter Global to'lovlimi?",
+        faqA1: "Bepul sinov rejimi mavjud. Kengaytirilgan paketlar alohida narxlanadi.",
+        faqQ2: "Ish platforma akkauntlarim xavfsizmi?",
+        faqA2: "Credentiallar shifrlangan holda saqlanadi va faqat sizning ruxsatingiz bilan ishlatiladi.",
+        faqQ3: "Qaysi operatsion tizimda ishlaydi?",
+        faqA3: "Hozircha Windows versiya tayyor. macOS versiyasi tez orada chiqadi.",
+        faqQ4: "Telegram bot nima qiladi?",
+        faqA4: "Bot orqali ro'yxatdan o'tish, login ma'lumotlari va bildirishnomalarni boshqarasiz.",
+        faqQ5: "AI cover letter qanday yoziladi?",
+        faqA5: "AI vakansiya tilini aniqlab, kompaniya talabiga mos personalizatsiya qilingan matn yaratadi.",
+        faqQ6: "Admin panel kimga kerak?",
+        faqA6: "Jamoa, agentlik yoki administratorlar uchun real-time monitoring va nazorat paneli.",
+        ctaTitle: "Bugun boshlang",
+        ctaText: "Job Hunter Global bilan ishga topshirish oqimini AI ga topshiring va vaqtni eng muhim qarorlarga sarflang.",
+        ctaDownload: "Telegram orqali yuklab olish",
+        ctaSecondary: "Ko'proq ma'lumot",
+        footerDesc: "Job Hunter Global - ko'p ish platformalari uchun AI avtomatlashtirish yechimi.",
+        footerCopy: "(c) {year} Job Hunter Global. Barcha huquqlar himoyalangan."
+      },
+      ru: {
+        metaTitle: "Job Hunter Global | AI платформа для откликов на вакансии",
+        metaDescription: "Job Hunter Global - платформа для автоматических откликов на топ-сайтах вакансий: AI резюме, cover letter и подача заявок.",
+        ogTitle: "Job Hunter Global - Премиальная платформа автоматизации откликов",
+        navProduct: "Продукт",
+        navHow: "Как это работает",
+        navFaq: "FAQ",
+        navStart: "Начать ->",
+        navHomeAria: "Главная страница Job Hunter Global",
+        navMenuAria: "Главное меню",
+        langSwitchAria: "Выбор языка",
+        menuOpenAria: "Открыть меню",
+        menuCloseAria: "Закрыть меню",
+        mobileMenuAria: "Мобильное меню",
+        heroBadge: "Новый релиз - v2.0 Desktop + Telegram + API",
+        heroTitleHTML: "Доверьте отклики на вакансии <span class=\"accent\">AI</span><br />системе",
+        heroDesc: "Job Hunter Global обновляет резюме, пишет cover letter и отправляет отклики на разных сайтах вакансий - вы просто получаете приглашения.",
+        heroDownload: "Скачать через Telegram",
+        heroSecondary: "Посмотреть как работает",
+        heroTrust: "macOS скоро · Бесплатный пробный период · Установка за 2 минуты",
+        socialLabel: "Технологии:",
+        socialAria: "Ряд технологий",
+        socialApi: "Multi-Platform API",
+        experienceTitle: "Что дает вам Job Hunter Global",
+        experienceSubtitle: "В одной системе вы находите вакансии, готовите документы и управляете авто-откликами.",
+        expCard1Title: "Охват нескольких платформ",
+        expCard1Text: "Вакансии с топ job-платформ видны в едином dashboard, и весь процесс управляется из одного места.",
+        expCard1Badge: "Multi Platform",
+        expCard2Title: "AI Резюме и Cover Letter",
+        expCard2Text: "AI улучшает резюме и пишет cover letter под требования и язык конкретной вакансии.",
+        expCard2Badge: "Smart Documents",
+        expCard3Title: "Авто-отклик и Мониторинг",
+        expCard3Text: "Система автоматически откликается на подходящие вакансии, а ответы отслеживаются в dashboard и Telegram.",
+        expCard3Badge: "Auto Apply",
+        webglTitle: "Возможности Job Hunter Global в одной сцене",
+        webglText: "Одно приложение для откликов на нескольких job-платформах: AI-резюме, cover letter и авто-подача.",
+        webglP1: "Единый профиль и умный матчинг по разным платформам.",
+        webglP2: "AI улучшает резюме и пишет cover letter на языке вакансии.",
+        webglP3: "Windows installer готов: установка и запуск за 2 минуты.",
+        webglCta: "Скачать через Telegram",
+        webglAria: "Иммерсивная 3D сцена",
+        sceneChip1: "AI AGENT",
+        sceneChip2: "AUTO APPLY",
+        sceneChip3: "SMART MATCH",
+        storyTitle: "Живой путь к результату",
+        storySubtitle: "На каждом шаге видна практическая польза: готовите профиль, включаете авто-отклик и сразу скачиваете приложение через Telegram.",
+        storyLabel: "Story Progress",
+        storyStep1Title: "Понимание запроса",
+        storyStep1Text: "AI формирует стратегию на основе вашего профиля, опыта и целевой роли.",
+        storyStep2Title: "Адаптация",
+        storyStep2Text: "Резюме и cover letter адаптируются под платформу и язык вакансии.",
+        storyStep3Title: "Контроль результата",
+        storyStep3Text: "Ответы отслеживаются в реальном времени через dashboard и уведомления.",
+        intentLabel: "AI Intent",
+        intentDefault: "Наведите курсор на интерактивные элементы.",
+        intentDownload: "Пользователь готов скачать приложение прямо сейчас.",
+        intentExplore: "Пользователь изучает воронку глубже.",
+        intentAgent: "Пользователь просматривает агентные сценарии управления.",
+        intent3d: "Пользователь вовлечен в 3D-визуализацию.",
+        intentStory: "Пользователь проходит сторителлинг по шагам.",
+        intentResume: "Пользователь сфокусирован на качестве резюме.",
+        intentAutoApply: "Пользователь ожидает эффект от авто-отклика.",
+        featuresTitle: "Одна экосистема, полный контроль",
+        featuresSubtitle: "Desktop-приложение, Telegram-бот и backend работают вместе - процесс откликов становится системным и управляемым.",
+        feature1Title: "Desktop Приложение",
+        feature1Text: "Приложение на Electron управляет сессиями разных job-сайтов, показывает монитор AI-агента и запускает полностью автоматический поток.",
+        feature2Title: "Telegram Бот",
+        feature2Text: "Вы управляете выдачей данных доступа, onboarding и уведомлениями в реальном времени через бота.",
+        feature3Title: "AI Cover Letter",
+        feature3Text: "AI автоматически пишет письмо на языке вакансии: uz, ru или en.",
+        feature4Title: "Resume Audit",
+        feature4Text: "Резюме проходит AI scoring, и отправка не начнется, пока качество не превысит 90%+.",
+        feature5Title: "Admin Панель",
+        feature5Text: "В одной панели видны статистика в реальном времени, пользователи и отправки.",
+        stepsTitle: "4 шага, полная автоматизация",
+        step1Title: "Регистрация",
+        step1Text: "Через бота создается аккаунт и настраиваются данные доступа.",
+        step2Title: "Подготовка резюме",
+        step2Text: "AI автозаполняет профиль и проводит аудит качества.",
+        step3Title: "Выбор вакансий",
+        step3Text: "Вакансии сортируются по фильтрам, проценту совпадения и AI-анализу.",
+        step4Title: "Авто-отклик",
+        step4Text: "Cover letter + apply + уведомления работают как единый поток.",
+        compareTitle: "В чем разница?",
+        compareSubtitle: "Сравните обычные инструменты и Job Hunter Global.",
+        compareLeftTitle: "Обычные инструменты",
+        compareRightTitle: "Job Hunter Global",
+        compareRow1: "Авто-обновление резюме",
+        compareRow2: "Cover letter под язык вакансии",
+        compareRow3: "Контроль сессий",
+        compareRow4: "Админ-панель",
+        compareRow5: "Telegram onboarding",
+        compareRow6: "Multi-platform",
+        compareRow7: "AI scoring",
+        stat1: "В среднем быстрее находят работу",
+        stat2: "Средний балл качества резюме (из 100)",
+        stat3: "Поток AI-автоматизации",
+        faqTitle: "Часто задаваемые вопросы",
+        faqQ1: "Job Hunter Global платный?",
+        faqA1: "Есть бесплатный пробный режим. Расширенные пакеты тарифицируются отдельно.",
+        faqQ2: "Безопасны ли мои аккаунты на job-платформах?",
+        faqA2: "Данные доступа хранятся в шифрованном виде и используются только с вашим разрешением.",
+        faqQ3: "На каких ОС это работает?",
+        faqA3: "Сейчас доступна версия для Windows. Версия для macOS выйдет скоро.",
+        faqQ4: "Что делает Telegram-бот?",
+        faqA4: "Через бота вы проходите регистрацию, получаете логин-данные и уведомления.",
+        faqQ5: "Как пишется AI cover letter?",
+        faqA5: "AI определяет язык вакансии и создает персонализированный текст под требования компании.",
+        faqQ6: "Кому нужна admin-панель?",
+        faqA6: "Командам, агентствам и администраторам для контроля в реальном времени.",
+        ctaTitle: "Начните сегодня",
+        ctaText: "Передайте поток откликов Job Hunter Global и фокусируйтесь только на важных решениях.",
+        ctaDownload: "Скачать через Telegram",
+        ctaSecondary: "Подробнее",
+        footerDesc: "Job Hunter Global - AI-решение для автоматизации откликов на разных job-платформах.",
+        footerCopy: "(c) {year} Job Hunter Global. Все права защищены."
+      },
+      en: {
+        metaTitle: "Job Hunter Global | AI platform for job applications",
+        metaDescription: "Job Hunter Global automates resume updates, cover letters, and applications across top job platforms.",
+        ogTitle: "Job Hunter Global - Premium job application automation platform",
+        navProduct: "Product",
+        navHow: "How it works",
+        navFaq: "FAQ",
+        navStart: "Get started ->",
+        navHomeAria: "Job Hunter Global home page",
+        navMenuAria: "Main navigation",
+        langSwitchAria: "Language switcher",
+        menuOpenAria: "Open menu",
+        menuCloseAria: "Close menu",
+        mobileMenuAria: "Mobile menu",
+        heroBadge: "New release - v2.0 Desktop + Telegram + API",
+        heroTitleHTML: "Trust your job applications <span class=\"accent\">to AI</span><br />automation",
+        heroDesc: "Job Hunter Global updates resumes, writes cover letters, and submits applications across multiple job platforms - you just receive interviews.",
+        heroDownload: "Download via Telegram",
+        heroSecondary: "See how it works",
+        heroTrust: "macOS coming soon · Free trial · 2-minute setup",
+        socialLabel: "Technology stack:",
+        socialAria: "Technology strip",
+        socialApi: "Multi-Platform API",
+        experienceTitle: "What Job Hunter Global delivers",
+        experienceSubtitle: "In one system, you find vacancies, prepare documents, and control auto-apply.",
+        expCard1Title: "Multi-platform coverage",
+        expCard1Text: "Vacancies from top job platforms are managed in one dashboard and one workflow.",
+        expCard1Badge: "Multi Platform",
+        expCard2Title: "AI Resume and Cover Letter",
+        expCard2Text: "AI upgrades resume sections and writes vacancy-language cover letters tailored to job requirements.",
+        expCard2Badge: "Smart Documents",
+        expCard3Title: "Auto Apply and Tracking",
+        expCard3Text: "The app auto-submits to matching vacancies while responses are tracked in dashboard and Telegram.",
+        expCard3Badge: "Auto Apply",
+        webglTitle: "Job Hunter Global capabilities in one scene",
+        webglText: "Run your full workflow across multiple job platforms from one app: AI resume upgrades, cover letters, and auto apply.",
+        webglP1: "One profile with smart matching across different platforms.",
+        webglP2: "AI improves your resume and writes vacancy-language cover letters.",
+        webglP3: "Windows installer is ready: install and launch in 2 minutes.",
+        webglCta: "Download via Telegram",
+        webglAria: "Immersive 3D scene",
+        sceneChip1: "AI AGENT",
+        sceneChip2: "AUTO APPLY",
+        sceneChip3: "SMART MATCH",
+        storyTitle: "A live path to outcomes",
+        storySubtitle: "Each step shows clear value: prepare your profile, enable auto-apply, and download the app instantly via Telegram.",
+        storyLabel: "Story Progress",
+        storyStep1Title: "Understand demand",
+        storyStep1Text: "AI builds strategy from your profile, experience, and target role.",
+        storyStep2Title: "Adapt content",
+        storyStep2Text: "Resume and cover letter are adapted to each platform and vacancy language.",
+        storyStep3Title: "Track outcomes",
+        storyStep3Text: "Responses are monitored in real time through dashboard and notifications.",
+        intentLabel: "AI Intent",
+        intentDefault: "Hover interactive elements to see live intent.",
+        intentDownload: "The user is ready to download the app.",
+        intentExplore: "The user is exploring the product flow deeply.",
+        intentAgent: "The user is reviewing agentic control capabilities.",
+        intent3d: "The user is engaging with 3D immersion.",
+        intentStory: "The user is moving through the story sequence.",
+        intentResume: "The user is focused on resume quality improvement.",
+        intentAutoApply: "The user expects automated application results.",
+        featuresTitle: "One ecosystem, full control",
+        featuresSubtitle: "Desktop app, Telegram bot, and backend work together - making your application flow structured and fully controllable.",
+        feature1Title: "Desktop App",
+        feature1Text: "The Electron app manages sessions across multiple job platforms, shows AI agent monitoring, and runs the full automation flow.",
+        feature2Title: "Telegram Bot",
+        feature2Text: "Handle credential delivery, onboarding, and real-time notifications directly in Telegram.",
+        feature3Title: "AI Cover Letter",
+        feature3Text: "AI writes vacancy-matched cover letters automatically in uz, ru, or en.",
+        feature4Title: "Resume Audit",
+        feature4Text: "Resume submission does not start until AI scoring reaches 90%+ quality.",
+        feature5Title: "Admin Panel",
+        feature5Text: "Track real-time stats, users, and submissions from one control panel.",
+        stepsTitle: "4 steps, fully automated",
+        step1Title: "Sign up",
+        step1Text: "Create your account via bot and configure credentials.",
+        step2Title: "Prepare resume",
+        step2Text: "AI auto-fills your profile and runs a quality audit.",
+        step3Title: "Select vacancies",
+        step3Text: "Vacancies are filtered by match score and AI analysis.",
+        step4Title: "Auto apply",
+        step4Text: "Cover letter + apply + notifications run as one flow.",
+        compareTitle: "What makes it different?",
+        compareSubtitle: "See the real difference between basic tools and Job Hunter Global.",
+        compareLeftTitle: "Basic tools",
+        compareRightTitle: "Job Hunter Global",
+        compareRow1: "Auto resume updates",
+        compareRow2: "Language-matched cover letter",
+        compareRow3: "Session control",
+        compareRow4: "Admin panel",
+        compareRow5: "Telegram onboarding",
+        compareRow6: "Multi-platform",
+        compareRow7: "AI scoring",
+        stat1: "Faster average job placement",
+        stat2: "Average resume quality score (out of 100)",
+        stat3: "AI automation coverage",
+        faqTitle: "Frequently asked questions",
+        faqQ1: "Is Job Hunter Global paid?",
+        faqA1: "A free trial is available. Advanced plans are priced separately.",
+        faqQ2: "Are my job-platform accounts secure?",
+        faqA2: "Credentials are stored encrypted and used only with your permission.",
+        faqQ3: "Which operating systems are supported?",
+        faqA3: "Windows is available now. macOS is coming soon.",
+        faqQ4: "What does the Telegram bot do?",
+        faqA4: "It handles onboarding, login credentials, and real-time notifications.",
+        faqQ5: "How is the AI cover letter generated?",
+        faqA5: "AI detects vacancy language and writes a personalized letter aligned with company requirements.",
+        faqQ6: "Who needs the admin panel?",
+        faqA6: "Teams, agencies, and admins who need real-time visibility and control.",
+        ctaTitle: "Start today",
+        ctaText: "Let Job Hunter Global run your application workflow so you can focus on high-value decisions.",
+        ctaDownload: "Download via Telegram",
+        ctaSecondary: "Learn more",
+        footerDesc: "Job Hunter Global - AI automation for applications across multiple job platforms.",
+        footerCopy: "(c) {year} Job Hunter Global. All rights reserved."
+      }
+    };
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function setHTML(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = value;
+    }
+
+    function applyLanguage(lang) {
+      const selected = translations[lang] ? lang : "uz";
+      const t = translations[selected];
+      const year = new Date().getFullYear();
+      activeLang = selected;
+
+      document.documentElement.lang = selected;
+      document.title = t.metaTitle;
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (metaDesc) metaDesc.setAttribute("content", t.metaDescription);
+      if (ogTitle) ogTitle.setAttribute("content", t.ogTitle);
+      if (ogDesc) ogDesc.setAttribute("content", t.metaDescription);
+
+      setText("nav-product", t.navProduct);
+      setText("nav-how", t.navHow);
+      setText("nav-faq", t.navFaq);
+      setText("nav-start", t.navStart);
+      setText("m-nav-product", t.navProduct);
+      setText("m-nav-how", t.navHow);
+      setText("m-nav-faq", t.navFaq);
+      setText("m-nav-start", t.navStart.replace(" ->", ""));
+      const navHome = document.getElementById("nav-home");
+      const navLinks = document.getElementById("nav-links");
+      const langSwitch = document.getElementById("lang-switch");
+      const mobileNav = document.getElementById("mobile-menu");
+      if (navHome) navHome.setAttribute("aria-label", t.navHomeAria);
+      if (navLinks) navLinks.setAttribute("aria-label", t.navMenuAria);
+      if (langSwitch) langSwitch.setAttribute("aria-label", t.langSwitchAria);
+      if (openBtn) openBtn.setAttribute("aria-label", t.menuOpenAria);
+      if (closeBtn) closeBtn.setAttribute("aria-label", t.menuCloseAria);
+      if (mobileNav) mobileNav.setAttribute("aria-label", t.mobileMenuAria);
+
+      setText("hero-badge", t.heroBadge);
+      setHTML("hero-title", t.heroTitleHTML);
+      setText("hero-desc", t.heroDesc);
+      setText("hero-download", t.heroDownload);
+      setText("hero-secondary", t.heroSecondary);
+      setText("hero-trust", t.heroTrust);
+      setText("social-label", t.socialLabel);
+      setText("social-api", t.socialApi);
+      const socialStrip = document.getElementById("social-strip");
+      if (socialStrip) socialStrip.setAttribute("aria-label", t.socialAria);
+      setText("experience-title", t.experienceTitle);
+      setText("experience-subtitle", t.experienceSubtitle);
+      setText("exp-card-1-title", t.expCard1Title);
+      setText("exp-card-1-text", t.expCard1Text);
+      setText("exp-card-1-badge", t.expCard1Badge);
+      setText("exp-card-2-title", t.expCard2Title);
+      setText("exp-card-2-text", t.expCard2Text);
+      setText("exp-card-2-badge", t.expCard2Badge);
+      setText("exp-card-3-title", t.expCard3Title);
+      setText("exp-card-3-text", t.expCard3Text);
+      setText("exp-card-3-badge", t.expCard3Badge);
+      setText("webgl-title", t.webglTitle);
+      setText("webgl-text", t.webglText);
+      setText("webgl-p1", t.webglP1);
+      setText("webgl-p2", t.webglP2);
+      setText("webgl-p3", t.webglP3);
+      setText("webgl-cta", t.webglCta);
+      setText("scene-chip-1", t.sceneChip1);
+      setText("scene-chip-2", t.sceneChip2);
+      setText("scene-chip-3", t.sceneChip3);
+      if (scene3d) scene3d.setAttribute("aria-label", t.webglAria);
+      setText("story-title", t.storyTitle);
+      setText("story-subtitle", t.storySubtitle);
+      setText("story-label", t.storyLabel);
+      setText("story-step-1-title", t.storyStep1Title);
+      setText("story-step-1-text", t.storyStep1Text);
+      setText("story-step-2-title", t.storyStep2Title);
+      setText("story-step-2-text", t.storyStep2Text);
+      setText("story-step-3-title", t.storyStep3Title);
+      setText("story-step-3-text", t.storyStep3Text);
+
+      setText("features-title", t.featuresTitle);
+      setText("features-subtitle", t.featuresSubtitle);
+      setText("feature-1-title", t.feature1Title);
+      setText("feature-1-text", t.feature1Text);
+      setText("feature-2-title", t.feature2Title);
+      setText("feature-2-text", t.feature2Text);
+      setText("feature-3-title", t.feature3Title);
+      setText("feature-3-text", t.feature3Text);
+      setText("feature-4-title", t.feature4Title);
+      setText("feature-4-text", t.feature4Text);
+      setText("feature-5-title", t.feature5Title);
+      setText("feature-5-text", t.feature5Text);
+
+      setText("steps-title", t.stepsTitle);
+      setText("step-1-title", t.step1Title);
+      setText("step-1-text", t.step1Text);
+      setText("step-2-title", t.step2Title);
+      setText("step-2-text", t.step2Text);
+      setText("step-3-title", t.step3Title);
+      setText("step-3-text", t.step3Text);
+      setText("step-4-title", t.step4Title);
+      setText("step-4-text", t.step4Text);
+
+      setText("compare-title", t.compareTitle);
+      setText("compare-subtitle", t.compareSubtitle);
+      setText("compare-left-title", t.compareLeftTitle);
+      setText("compare-right-title", t.compareRightTitle);
+      compareRows.forEach((row) => {
+        const key = `compareRow${row.getAttribute("data-compare")}`;
+        if (t[key]) row.textContent = t[key];
+      });
+
+      setText("stat-1-label", t.stat1);
+      setText("stat-2-label", t.stat2);
+      setText("stat-3-label", t.stat3);
+
+      setText("faq-title", t.faqTitle);
+      setText("faq-q1", t.faqQ1);
+      setText("faq-a1", t.faqA1);
+      setText("faq-q2", t.faqQ2);
+      setText("faq-a2", t.faqA2);
+      setText("faq-q3", t.faqQ3);
+      setText("faq-a3", t.faqA3);
+      setText("faq-q4", t.faqQ4);
+      setText("faq-a4", t.faqA4);
+      setText("faq-q5", t.faqQ5);
+      setText("faq-a5", t.faqA5);
+      setText("faq-q6", t.faqQ6);
+      setText("faq-a6", t.faqA6);
+
+      setText("cta-title", t.ctaTitle);
+      setText("cta-text", t.ctaText);
+      setText("cta-download", t.ctaDownload);
+      setText("cta-secondary", t.ctaSecondary);
+
+      setText("footer-desc", t.footerDesc);
+      setText("footer-copy", t.footerCopy.replace("{year}", String(year)));
+      updateStoryVisual();
+
+      langButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === selected);
+      });
+
+      localStorage.setItem(langKey, selected);
+    }
+
+    function updateStoryVisual() {
+      if (!storySteps.length || !storyVisualTitle || !storyVisualText) return;
+      const activeStep = document.querySelector(".story-step.active") || storySteps[0];
+      const idx = Number(activeStep.getAttribute("data-story-index") || "0") + 1;
+      const t = translations[activeLang] || translations.uz;
+      storyVisualTitle.textContent = t[`storyStep${idx}Title`] || "";
+      storyVisualText.textContent = t[`storyStep${idx}Text`] || "";
+      if (storyFill) {
+        const stepCount = storySteps.length || 1;
+        const ratio = (idx / stepCount) * 100;
+        storyFill.style.width = `${ratio}%`;
+      }
+    }
+
+    function activateStoryStep(step) {
+      storySteps.forEach((s) => s.classList.remove("active"));
+      step.classList.add("active");
+      updateStoryVisual();
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.getAttribute("data-lang") || "uz";
+        applyLanguage(nextLang);
+      });
+    });
+
+    const savedLang = localStorage.getItem(langKey);
+    const browserLang = (navigator.language || "uz").toLowerCase();
+    const initialLang = savedLang || (browserLang.startsWith("ru") ? "ru" : browserLang.startsWith("en") ? "en" : "uz");
+    applyLanguage(initialLang);
+
+    function updateHeroScrollMotion() {
+      if (prefersReduced || !heroSection) return;
+      const y = window.scrollY;
+      const max = 420;
+      const p = Math.min(1, y / max);
+      if (heroMockupParallax) {
+        heroMockupParallax.style.setProperty("--scroll-parallax", `${(p * 36).toFixed(2)}px`);
+      }
+      if (heroCopyEl) {
+        heroCopyEl.style.setProperty("--copy-y", `${(p * -18).toFixed(2)}px`);
+      }
+    }
+
+    function handleScrollNav() {
+      if (nav) nav.classList.toggle("scrolled", window.scrollY > 6);
+      updateHeroScrollMotion();
+    }
+
+    window.addEventListener("scroll", handleScrollNav, { passive: true });
+    handleScrollNav();
+
+    if (!prefersReduced && finePointer && heroSection && heroMockupWrap) {
+      let heroMouseRaf = null;
+      let pendingMouseEvent = null;
+
+      function applyHeroMouse() {
+        heroMouseRaf = null;
+        const e = pendingMouseEvent;
+        if (!e) return;
+        pendingMouseEvent = null;
+        const r = heroSection.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) return;
+        const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+        const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        const cx = Math.max(-1, Math.min(1, nx));
+        const cy = Math.max(-1, Math.min(1, ny));
+        const rx = -cy * 3.2;
+        const ry = cx * 4.2;
+        heroMockupWrap.style.transform = `perspective(920px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        heroSection.style.setProperty("--mouse-x", `${((e.clientX - r.left) / r.width) * 100}%`);
+        heroSection.style.setProperty("--mouse-y", `${((e.clientY - r.top) / r.height) * 100}%`);
+      }
+
+      heroSection.addEventListener(
+        "mousemove",
+        (e) => {
+          pendingMouseEvent = e;
+          if (!heroMouseRaf) heroMouseRaf = requestAnimationFrame(applyHeroMouse);
+        },
+        { passive: true },
+      );
+
+      heroSection.addEventListener("mouseleave", () => {
+        pendingMouseEvent = null;
+        heroMockupWrap.style.transform = "";
+        heroSection.style.setProperty("--mouse-x", "50%");
+        heroSection.style.setProperty("--mouse-y", "38%");
+      });
+    }
+
+    if (!prefersReduced && finePointer) {
+      experienceCards.forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          const rx = -((y / r.height) - 0.5) * 6;
+          const ry = ((x / r.width) - 0.5) * 8;
+          card.classList.add("active");
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          card.style.setProperty("--mx", `${((x / r.width) * 100).toFixed(1)}%`);
+          card.style.setProperty("--my", `${((y / r.height) * 100).toFixed(1)}%`);
+        });
+        card.addEventListener("mouseleave", () => {
+          card.classList.remove("active");
+          card.style.transform = "";
+        });
+      });
+    }
+
+    if (storySteps.length > 0) {
+      const storyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            activateStoryStep(entry.target);
+          });
+        },
+        { threshold: 0.58 },
+      );
+      storySteps.forEach((step) => storyObserver.observe(step));
+      updateStoryVisual();
+    }
+
+    function initImmersiveScene() {
+      if (!scene3d || !immersiveScene || prefersReduced || !finePointer) return;
+      let raf = null;
+      let pendingEvent = null;
+
+      function applySceneTilt() {
+        raf = null;
+        if (!pendingEvent) return;
+        const e = pendingEvent;
+        pendingEvent = null;
+        const r = immersiveScene.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) return;
+        const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+        const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        const cx = Math.max(-1, Math.min(1, nx));
+        const cy = Math.max(-1, Math.min(1, ny));
+        const rx = -cy * 10;
+        const ry = cx * 12;
+        scene3d.style.setProperty("--scene-rx", `${rx.toFixed(2)}deg`);
+        scene3d.style.setProperty("--scene-ry", `${ry.toFixed(2)}deg`);
+      }
+
+      immersiveScene.addEventListener(
+        "mousemove",
+        (e) => {
+          pendingEvent = e;
+          if (!raf) raf = requestAnimationFrame(applySceneTilt);
+        },
+        { passive: true },
+      );
+
+      immersiveScene.addEventListener("mouseleave", () => {
+        pendingEvent = null;
+        scene3d.style.setProperty("--scene-rx", "-6deg");
+        scene3d.style.setProperty("--scene-ry", "12deg");
+      });
+    }
+
+    initImmersiveScene();
+
+    function openMenu() {
+      if (menu) menu.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeMenu() {
+      if (menu) menu.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    if (openBtn) openBtn.addEventListener("click", openMenu);
+    if (closeBtn) closeBtn.addEventListener("click", closeMenu);
+    closeMenuLinks.forEach((link) => link.addEventListener("click", closeMenu));
+
+    function activateReveal(el) {
+      el.classList.add("in-view");
+      if (el.classList.contains("cta-wrap")) {
+        el.classList.add("in-view");
+      }
+    }
+
+    revealItems.forEach((el) => {
+      const idx = Number(el.getAttribute("data-stagger") || "0");
+      if (!Number.isNaN(idx) && idx > 0) {
+        el.style.transitionDelay = `${idx * 90}ms`;
+      }
+    });
+
+    if (prefersReduced) {
+      revealItems.forEach((el) => activateReveal(el));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            activateReveal(entry.target);
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.18, rootMargin: "0px 0px -40px 0px" },
+      );
+
+      revealItems.forEach((el) => revealObserver.observe(el));
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function runCount(el) {
+      const target = Number(el.getAttribute("data-countup"));
+      if (!target) return;
+      if (prefersReduced) {
+        el.textContent = String(target);
+        return;
+      }
+
+      const duration = 1200;
+      const start = performance.now();
+
+      function frame(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const value = Math.round(easeOutCubic(progress) * target);
+        el.textContent = String(value);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    if (statsSection && countupTargets.length > 0) {
+      const statsObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            countupTargets.forEach((el, index) => {
+              setTimeout(() => runCount(el), index * 150);
+            });
+            statsObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.35 },
+      );
+
+      statsObserver.observe(statsSection);
+    }
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach((item) => {
+      const btn = item.querySelector(".faq-btn");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        faqItems.forEach((faq) => faq.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+  </script>
+</body>
+</html>

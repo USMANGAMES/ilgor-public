@@ -1,0 +1,65 @@
+{
+  "name": "jobbot",
+  "version": "0.1.0",
+  "main": "dist-electron/main/index.js",
+  "description": "Job Hunter Global — AI ish topshirish desktop dasturi.",
+  "author": "",
+  "license": "MIT",
+  "private": true,
+  "debug": {
+    "env": {
+      "VITE_DEV_SERVER_URL": "http://127.0.0.1:7777/"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "postinstall": "electron-builder install-app-deps",
+    "dev": "concurrently -k \"npm run dev:server\" \"vite\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "vite",
+    "sync:landing": "node scripts/sync-landing-to-public.mjs",
+    "build:server": "npm --prefix server run build",
+    "build:deploy": "npm run sync:landing && npm run build:server",
+    "docker:build": "docker build -t jobhunter-api:latest .",
+    "docker:compose": "docker compose up -d --build",
+    "playwright:install": "playwright install chromium",
+    "build": "tsc && vite build && electron-builder",
+    "preview": "vite preview",
+    "pretest": "vite build --mode=test",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.8.0",
+    "dotenv": "^17.4.1",
+    "electron-store": "^11.0.2",
+    "electron-updater": "^6.3.9",
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.468.0",
+    "playwright": "^1.59.1",
+    "react-router-dom": "^7.14.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.3",
+    "@playwright/test": "^1.48.2",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.0",
+    "electron-builder": "^24.13.3",
+    "postcss": "^8.4.49",
+    "postcss-import": "^16.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.4.2",
+    "vite": "^5.4.11",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "vitest": "^2.1.5"
+  }
+}

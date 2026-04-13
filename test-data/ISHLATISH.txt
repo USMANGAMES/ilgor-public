@@ -1,0 +1,18 @@
+JobBot — test ma’lumotlari (hammasi fiktiv)
+
+1) To‘liq profil (hh.ru qidiruv + topshirish sinovi uchun)
+   Fayl: profile.full.json
+   Qanday qo‘llash:
+   - Dasturni oching → Profil → JSON ni qo‘lda import qilish imkoni bo‘lsa shu fayl mazmunini yoki ProfileEditor orqali maydonlarni nusxalang.
+   - Yoki Electron SQLite profilini bevosita o‘zgartirmang; eng xavfsizi: Profil sahifasida maydonlarni fayldan copy-paste.
+
+2) Qisman profil (ogohlantirishlar: «Profil to‘liq emas»)
+   Fayl: profile.incomplete.json
+
+3) AI matn parse sinovi
+   Fayl: profile-paste-for-ai.txt
+   Profil sahifasida bu matnni berib AI parse qiling; natijani tekshirib saqlang.
+
+4) Eslatma
+   - Telefon va ismlar o‘ylab topilgan; haqiqiy topshirishdan oldin o‘z ma’lumotlaringizni kiriting.
+   - hh.ru da test qilish uchun alohida test akkaunt tavsiya etiladi.

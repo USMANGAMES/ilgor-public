@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobBot — sinov ro‘yxatdan o‘tish</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      body {
+        max-width: 520px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+      }
+      .sub {
+        font-size: 0.85rem;
+        color: #94a3b8;
+        margin-bottom: 1.5rem;
+      }
+      label {
+        display: block;
+        font-size: 0.75rem;
+        color: #94a3b8;
+        margin-top: 0.75rem;
+      }
+      input,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 0.25rem;
+        padding: 0.5rem 0.65rem;
+        border-radius: 0.5rem;
+        border: 1px solid #334155;
+        background: #020617;
+        color: #f8fafc;
+      }
+      textarea {
+        min-height: 72px;
+        resize: vertical;
+      }
+      button {
+        margin-top: 1.25rem;
+        width: 100%;
+        padding: 0.65rem;
+        border: none;
+        border-radius: 0.5rem;
+        background: linear-gradient(90deg, #06b6d4, #6366f1);
+        color: #020617;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #jb-success {
+        display: none;
+        margin-top: 1rem;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        color: #6ee7b7;
+        font-size: 0.9rem;
+      }
+      #jb-success.show {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Sinov vakansiya portali</h1>
+    <p class="sub">
+      Bu sahifa faqat JobBot sinovi uchun — haqiqiy ish beruvchi emas. Ma’lumotlar
+      tashqariga yuborilmaydi.
+    </p>
+
+    <form id="jb-form">
+      <label for="jb-fullName">To‘liq ism</label>
+      <input id="jb-fullName" name="fullName" autocomplete="name" />
+
+      <label for="jb-email">Email</label>
+      <input id="jb-email" name="email" type="email" autocomplete="email" />
+
+      <label for="jb-phone">Telefon</label>
+      <input id="jb-phone" name="phone" type="tel" autocomplete="tel" />
+
+      <label for="jb-headline">Lavozim / yo‘nalish</label>
+      <input id="jb-headline" name="headline" />
+
+      <label for="jb-city">Shahar</label>
+      <input id="jb-city" name="city" />
+
+      <label for="jb-skills">Ko‘nikmalar (vergul bilan)</label>
+      <input id="jb-skills" name="skills" />
+
+      <label for="jb-summary">O‘zingiz haqingizda</label>
+      <textarea id="jb-summary" name="summary"></textarea>
+
+      <label for="jb-exp-company">Oxirgi ish — kompaniya</label>
+      <input id="jb-exp-company" name="expCompany" />
+
+      <label for="jb-exp-role">Oxirgi ish — lavozim</label>
+      <input id="jb-exp-role" name="expRole" />
+
+      <label for="jb-exp-summary">Oxirgi ish — qisqacha</label>
+      <textarea id="jb-exp-summary" name="expSummary"></textarea>
+
+      <label for="jb-edu-school">Ta’lim — muassasa</label>
+      <input id="jb-edu-school" name="eduSchool" />
+
+      <label for="jb-edu-degree">Ta’lim — daraja</label>
+      <input id="jb-edu-degree" name="eduDegree" />
+
+      <button type="submit" id="jb-submit">Ro‘yxatdan o‘tish (sinov)</button>
+    </form>
+
+    <div id="jb-success" role="status">
+      Muvaffaqiyatli: forma sinov rejimida qabul qilindi. Brauzerni yopishingiz
+      mumkin.
+    </div>
+
+    <script>
+      document.getElementById('jb-form').addEventListener('submit', function (e) {
+        e.preventDefault()
+        document.getElementById('jb-success').classList.add('show')
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+# Ishga tushirish: cp .env.production.example .env  →  qiymatlarni to‘ldiring
+# docker compose up -d --build
+#
+# Faqat API: docker compose up -d jobbot-api
+# Botni o‘chirib qo‘yish: docker compose stop telegram-bot
+
+services:
+  jobbot-api:
+    build: .
+    container_name: jobhunter-api
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3001}:3001"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      JOBBOT_BIND_HOST: "0.0.0.0"
+      JOBBOT_SERVER_DATA_DIR: /app/data
+    volumes:
+      - jobhunter_data:/app/data
+
+  telegram-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.telegram-bot
+    container_name: jobhunter-telegram-bot
+    restart: unless-stopped
+    depends_on:
+      - jobbot-api
+    env_file:
+      - .env
+    environment:
+      JOBBOT_API_BASE: http://jobbot-api:3001
+
+volumes:
+  jobhunter_data:

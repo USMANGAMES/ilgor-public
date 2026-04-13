@@ -1,0 +1,46 @@
+{
+  "fullName": "Test Foydalanuvchi Aliyev",
+  "phone": "+998 90 123 45 67",
+  "headline": "Middle Fullstack dasturchi (Node.js, React)",
+  "location": "Toshkent, O‘zbekiston",
+  "summary": "5 yildan ortiq veb va backend loyihalarida ishlayman. REST API, mikroservislar, React SPA va PostgreSQL bo‘yicha tajriba. Jamoada kod review va CI/CD qoidalariga rioya qilaman. Test ma’lumot — haqiqiy topshiruvdan oldin o‘zingiznikiga almashtiring.",
+  "skills": [
+    "TypeScript",
+    "Node.js",
+    "React",
+    "PostgreSQL",
+    "Docker",
+    "Git",
+    "REST API",
+    "Playwright"
+  ],
+  "experience": [
+    {
+      "company": "Test Tech MChJ (namuna)",
+      "role": "Fullstack dasturchi",
+      "start": "2021-03",
+      "end": "hozirgi",
+      "summary": "Ichki CRM va hisobot modullari: Node.js + React. PostgreSQL migratsiyalari, integratsion testlar."
+    },
+    {
+      "company": "Startup Demo LLC",
+      "role": "Junior dasturchi",
+      "start": "2019-06",
+      "end": "2021-02",
+      "summary": "Frontend komponentlar, API ulanishlari, xatoliklarni monitoring qilish."
+    }
+  ],
+  "education": [
+    {
+      "school": "Toshkent davlat texnika universiteti (namuna)",
+      "degree": "Bakalavr",
+      "field": "Axborot texnologiyalari",
+      "start": "2015",
+      "end": "2019"
+    }
+  ],
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/test-user-demo",
+    "github": "https://github.com/test-user-demo"
+  }
+}
