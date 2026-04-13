@@ -29,7 +29,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "better-sqlite3": "^12.8.0",
+    "better-sqlite3": "^12.9.0",
     "dotenv": "^17.4.1",
     "electron-store": "^11.0.2",
     "electron-updater": "^6.3.9",
